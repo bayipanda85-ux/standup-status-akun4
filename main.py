@@ -43,8 +43,8 @@ def validate(line: str) -> str:
             "status line is %d characters, over the %d limit"
             % (len(text), MAX_CHARS)
         )
-    if not text.strip():
-        raise ValueError("status line is only white space")
+    if "\n" in text or "\r" in text:
+        raise ValueError("status line must be exactly one line")
     # Round-trip through UTF-8 so a non-encodable line fails loudly here.
     text.encode("utf-8")
     return text
